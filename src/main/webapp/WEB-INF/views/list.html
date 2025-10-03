@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách Homestay</title>
+</head>
+<body>
+<h2>Danh sách Homestay</h2>
+
+<!-- Tìm kiếm theo thành phố -->
+<form th:action="@{/homestays/search}" method="get">
+    <label for="cityId">Tìm theo thành phố:</label>
+    <select name="cityId" id="cityId">
+        <option th:each="c : ${cities}" th:value="${c.id}" th:text="${c.name}"></option>
+    </select>
+    <button type="submit">Tìm</button>
+</form>
+
+<br>
+
+<!-- Bảng danh sách homestay -->
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Thành phố</th>
+        <th>Giá</th>
+        <th>Số phòng ngủ</th>
+        <th>Số phòng tắm</th>
+        <th>Hành động</th>
+    </tr>
+    <tr th:each="h : ${homestays}">
+        <td th:text="${h.id}"></td>
+        <td th:text="${h.name}"></td>
+        <td th:text="${h.city.name}"></td>
+        <td th:text="${h.price}"></td>
+        <td th:text="${h.bedroom}"></td>
+        <td th:text="${h.bathroom}"></td>
+        <td>
+            <a th:href="@{|/homestays/${h.id}|}">Chi tiết</a> |
+            <a th:href="@{|/homestays/edit/${h.id}|}">Sửa</a> |
+            <a th:href="@{|/homestays/delete/${h.id}|}" onclick="return confirm('Xóa homestay này?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/homestays/new}">➕ Thêm Homestay mới</a>
+
+</body>
+</html>
